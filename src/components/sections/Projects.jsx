@@ -1,5 +1,6 @@
 import { useState } from 'react';
-import { LuChevronDown, LuCircleAlert, LuLoaderCircle, LuRefreshCw } from 'react-icons/lu';
+import { LuArrowRight, LuChevronDown, LuCircleAlert, LuLoaderCircle, LuRefreshCw } from 'react-icons/lu';
+import { Link } from 'react-router-dom';
 import { profile } from '../../data/portfolio';
 import { ProjectCard } from '../ui/ProjectCard';
 import { ProjectModal } from '../ui/ProjectModal';
@@ -20,6 +21,30 @@ function SkeletonCard() {
         <span className="skeleton" style={{ width: '85%', height: 12 }} />
       </div>
     </div>
+  );
+}
+
+/** The thesis demo is part of this site, so it shows even while the project API sleeps. */
+function ThesisDemo() {
+  return (
+    <Reveal className="thesis card">
+      <img className="thesis__shot" src="/khata-rooms.webp" alt="" loading="lazy" decoding="async" width="1600" height="1000" />
+      <div className="thesis__body">
+        <h3>Khata, the hotel ERP from my thesis</h3>
+        <p>
+          We asked 110 hotel employees where their ERP falls short. This prototype answers what they said. Pick a role
+          and try it: check in a guest, clean a room, or go offline and keep working.
+        </p>
+        <div className="thesis__actions">
+          <Link to="/erp" className="btn btn--primary btn--sm">
+            Open the demo <LuArrowRight aria-hidden="true" />
+          </Link>
+          <Link to="/projects/khata-hotel-erp" className="btn btn--ghost btn--sm">
+            How it was built
+          </Link>
+        </div>
+      </div>
+    </Reveal>
   );
 }
 
@@ -44,6 +69,8 @@ export function Projects({ projects, status, slow, retry }) {
           title="Selected work"
           lead="Recent projects I've designed and built end to end. Read the case study behind each one, or open a project for screenshots and links."
         />
+
+        <ThesisDemo />
 
         {status === 'loading' && (
           <>
