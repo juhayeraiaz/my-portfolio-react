@@ -28,7 +28,7 @@ export default function Research() {
 
   return (
     <>
-      <PageHead title={t('About the research')} lead={t('Khata is the prototype that the thesis proposes as future work. It answers problems that hotel staff reported.')} />
+      <PageHead title={t('About the research')} lead={t('What hotel staff told us, and which part of Khata came out of it.')} />
 
       <Panel title={t('What staff reported and what Khata does about it')} note={t('From Table 6.1 of the thesis. The last column is how a pilot would test the feature; no pilot has been run yet.')}>
         <Table

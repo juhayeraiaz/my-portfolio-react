@@ -1,4 +1,3 @@
-import { LuShieldCheck } from 'react-icons/lu';
 import { PageHead, Panel, Table } from '../components/ui';
 import { TASKS } from '../data/catalog';
 import { TASK_SURVEY } from '../data/research';
@@ -11,14 +10,11 @@ export default function Outside() {
 
   return (
     <>
-      <PageHead title={t('Work outside the ERP')} lead={t('Where paper, Excel and WhatsApp are still used, by task and never by person.')} />
+      <PageHead title={t('Work outside the ERP')} />
 
       <div className="k-notice">
-        <LuShieldCheck aria-hidden="true" />
-        <div>
-          <h2>{t('What is recorded')}</h2>
-          <p>{t('For work inside the ERP: a count per task. For work outside: the task, the reason and the date. No name, role or device is stored, so nobody can be judged from this page.')}</p>
-        </div>
+        <h2>{t('What is recorded')}</h2>
+        <p>{t('Inside the ERP, a count per task. Outside it, the task, the reason and the date. No name, role or device is stored.')}</p>
       </div>
 
       <Panel title={t('Share of each task done outside')} note={t('Demo data. Highest share first.')}>

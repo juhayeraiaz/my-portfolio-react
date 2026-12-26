@@ -16,7 +16,7 @@ export default function Bills() {
 
   return (
     <>
-      <PageHead title={t('Guest bills')} lead={t('Restaurant orders, extras and room nights arrive on the bill by themselves.')} />
+      <PageHead title={t('Guest bills')} />
       <Panel>
         {rows.length === 0 ? (
           <Empty>{t('No guests are staying now.')}</Empty>

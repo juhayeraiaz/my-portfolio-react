@@ -24,7 +24,7 @@ export default function Fields() {
 
   return (
     <>
-      <PageHead title={t('Fields and checklists')} lead={t('Whatever staff still write in a register can have a place here, without waiting for the vendor.')} />
+      <PageHead title={t('Fields and checklists')} />
       <div className="k-split">
         <Panel title={t('Add a field')}>
           <form className="k-form" onSubmit={addField}>
@@ -93,7 +93,7 @@ export default function Fields() {
         </Panel>
       </div>
 
-      <Panel title={t('Room cleaning checklist')} note={t('Housekeeping ticks these steps on the phone.')}>
+      <Panel title={t('Room cleaning checklist')}>
         <ol className="k-steps">
           {db.checklist.map((item) => (
             <li key={item.id}>

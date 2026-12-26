@@ -52,21 +52,17 @@ export default function Shell({ screen, children }) {
 
   const toggleConnection = () => {
     const result = setConnected(!online);
-    if (online) toast(t('You are offline. Keep working, nothing is lost.'), { tone: 'info' });
+    if (online) toast(t('Offline. Changes wait on this device.'), { tone: 'info' });
     else if (result.conflicts) toast(t('{n} changes could not be saved. Please check them.', { n: result.conflicts }), { tone: 'error', duration: 5000 });
     else if (result.synced) toast(t('Back online. {n} changes synced.', { n: result.synced }));
     else toast(t('Back online'));
   };
 
-  const link = (id) => {
-    const { name, icon: Icon } = SCREENS[id];
-    return (
-      <NavLink key={id} to={`/erp/${id}`}>
-        <Icon aria-hidden="true" />
-        <span>{t(name)}</span>
-      </NavLink>
-    );
-  };
+  const link = (id) => (
+    <NavLink key={id} to={`/erp/${id}`}>
+      {t(SCREENS[id].name)}
+    </NavLink>
+  );
 
   return (
     <ShellContext value={shell}>
@@ -209,8 +205,8 @@ function Help({ screen, onClose }) {
         <p>{t('This page explains where Khata comes from. Press Try it to open a feature.')}</p>
       )}
       <div className="k-form--box">
-        <h3>{t('New here? Practise first')}</h3>
-        <p className="k-note">{t('Practice mode is a copy of the hotel. Do these steps there, then end practice. The steps you complete are ticked here.')}</p>
+        <h3>{t('Practice mode')}</h3>
+        <p className="k-note">{t('A copy of the hotel to try these steps on. Finished steps are ticked here.')}</p>
         <button
           type="button"
           className="k-btn k-btn--main"

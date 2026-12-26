@@ -6,9 +6,9 @@ import { auditBlockers, itemsToOrder } from '../lib/engine';
 import { resetDemo, setPreference } from '../lib/store';
 import { toast } from '../../lib/toast';
 
-/** The opened register: cloth cover on the left, a ruled page to sign in on the right. */
+/** The register: its cover with the label on the left, the list of departments on the right. */
 export default function Start() {
-  const { db, t, n, go } = useErp();
+  const { db, t, n, go, longDay } = useErp();
   const blockers = auditBlockers(db);
   const waiting = {
     front: t('{a} arriving, {b} leaving', { a: n(blockers.arrivals.length), b: n(blockers.departures.length) }),
@@ -26,21 +26,35 @@ export default function Start() {
         <Link to="/" className="k-cover__back">
           <LuArrowLeft aria-hidden="true" /> {t('Portfolio of Juhayer Aiaz')}
         </Link>
-        <div className="k-cover__title">
-          <p className="k-cover__mark" lang="bn" aria-hidden="true">
+        <div className="k-label">
+          <p className="k-label__mark" lang="bn" aria-hidden="true">
             খাতা
           </p>
-          <h1>{t('Khata, a hotel ERP that replaces the paper register')}</h1>
-          <p>
-            {t('A khata is the notebook staff keep next to the computer. In our survey of five hotels in Bangladesh, more than half of the staff who knew said that each of ten daily tasks is still done at least partly on paper, in Excel or on WhatsApp. Khata gives that work a place.')}
-          </p>
+          <h1>{t('Khata, hotel ERP')}</h1>
+          <dl>
+            <div>
+              <dt>{t('Hotel')}</dt>
+              <dd>{t('Hotel Kolpona (not a real hotel)')}</dd>
+            </div>
+            <div>
+              <dt>{t('Made for')}</dt>
+              <dd>{t('BSc thesis, Sonargaon University')}</dd>
+            </div>
+            <div>
+              <dt>{t('Date')}</dt>
+              <dd>{longDay(db.businessDate)}</dd>
+            </div>
+          </dl>
         </div>
-        <p className="k-cover__foot">{t('Thesis prototype. The hotel, guests and money are invented, and everything you enter stays in this browser.')}</p>
+        <div className="k-cover__foot">
+          <p>{t('We surveyed staff at five hotels in Bangladesh. For each of ten daily tasks, more than half of those who knew said some of it is still done on paper, in Excel or on WhatsApp. This is an ERP with room for that work.')}</p>
+          <p>{t('The guests and figures are made up. What you enter stays in this browser.')}</p>
+        </div>
       </section>
 
       <section className="k-page" aria-labelledby="k-roles">
         <div className="k-page__top">
-          <h2 id="k-roles">{t('Whose work do you want to see?')}</h2>
+          <h2 id="k-roles">{t('Open as')}</h2>
           <LanguageSwitch />
         </div>
         <ul className="k-roles" role="list">
@@ -53,7 +67,6 @@ export default function Start() {
                   go(role.screens[0]);
                 }}
               >
-                <role.icon aria-hidden="true" />
                 <strong>{t(role.name)}</strong>
                 <span>{waiting[role.id]}</span>
               </button>
@@ -62,7 +75,7 @@ export default function Start() {
         </ul>
         <div className="k-page__foot">
           <button type="button" className="k-link" onClick={() => go('research')}>
-            {t('See the findings behind each feature')}
+            {t('About the research')}
           </button>
           <button
             type="button"

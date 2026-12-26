@@ -32,8 +32,8 @@ function ThesisDemo() {
       <div className="thesis__body">
         <h3>Khata, the hotel ERP from my thesis</h3>
         <p>
-          We asked 110 hotel employees where their ERP falls short. This prototype answers what they said. Pick a role
-          and try it: check in a guest, clean a room, or go offline and keep working.
+          For my BSc thesis we surveyed 110 hotel employees about the ERP they use at work. I built this prototype from
+          their answers. It runs in the browser, in Bengali or English, and keeps working offline.
         </p>
         <div className="thesis__actions">
           <Link to="/erp" className="btn btn--primary btn--sm">

@@ -57,7 +57,7 @@ export default function Reports() {
 
   return (
     <>
-      <PageHead title={t('Reports and forms')} lead={t('Every report reads the official record, so nobody has to rebuild it in Excel.')} />
+      <PageHead title={t('Reports and forms')} />
 
       {db.reports.length > 0 && (
         <Panel title={t('Saved reports')}>

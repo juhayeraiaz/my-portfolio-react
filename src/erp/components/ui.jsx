@@ -1,19 +1,11 @@
 import { useEffect, useId, useRef } from 'react';
 import { createPortal } from 'react-dom';
-import { LuCircleAlert, LuCircleCheck, LuCircleDot, LuClock3, LuPrinter, LuX } from 'react-icons/lu';
+import { LuPrinter, LuX } from 'react-icons/lu';
 import { useErp } from '../lib/context';
 
-const TONE_ICONS = { good: LuCircleCheck, warn: LuClock3, bad: LuCircleAlert, info: LuCircleDot };
-
-/** State as icon + word, never as colour alone. */
+/** A state in words. The colour only supports it. */
 export function Pill({ tone = 'none', children }) {
-  const Icon = TONE_ICONS[tone];
-  return (
-    <span className={`k-pill k-pill--${tone}`}>
-      {Icon && <Icon aria-hidden="true" />}
-      {children}
-    </span>
-  );
+  return <span className={`k-pill k-pill--${tone}`}>{children}</span>;
 }
 
 export function PageHead({ title, lead, children }) {

@@ -34,51 +34,49 @@ export default function FrontDesk() {
         </button>
       </PageHead>
 
-      <div className="k-split">
-        <Panel title={`${t('Arriving today')} (${n(arriving.length)})`}>
-          {arriving.length === 0 && <Empty>{t('Everyone expected today is here.')}</Empty>}
-          <ul className="k-list" role="list">
-            {arriving.map((booking) => {
-              const ready = readyRooms(db, booking.type).length;
-              return (
-                <li key={booking.id}>
-                  <button type="button" className="k-list__main" onClick={() => open(booking.id)}>
-                    <strong>{booking.guest}</strong>
-                    <span>
-                      {t('{type}, {n} nights, {source}', { type: typeName(booking.type), n: nightsBetween(booking.checkIn, booking.checkOut), source: booking.source })}
-                    </span>
-                    <Pill tone={ready ? 'good' : 'warn'}>{ready ? t('{n} rooms ready', { n: ready }) : t('No clean room yet')}</Pill>
-                  </button>
-                  <button type="button" className="k-btn" onClick={() => open(booking.id)}>
-                    {t('Check in')}<span className="visually-hidden"> {booking.guest}</span>
-                  </button>
-                </li>
-              );
-            })}
-          </ul>
-        </Panel>
+      <Panel title={`${t('Arriving today')} (${n(arriving.length)})`}>
+        {arriving.length === 0 && <Empty>{t('Everyone expected today is here.')}</Empty>}
+        <ul className="k-list" role="list">
+          {arriving.map((booking) => {
+            const ready = readyRooms(db, booking.type).length;
+            return (
+              <li key={booking.id}>
+                <button type="button" className="k-list__main" onClick={() => open(booking.id)}>
+                  <strong>{booking.guest}</strong>
+                  <span>
+                    {t('{type}, {n} nights, {source}', { type: typeName(booking.type), n: nightsBetween(booking.checkIn, booking.checkOut), source: booking.source })}
+                  </span>
+                  <Pill tone={ready ? 'good' : 'warn'}>{ready ? t('{n} rooms ready', { n: ready }) : t('No clean room yet')}</Pill>
+                </button>
+                <button type="button" className="k-btn" onClick={() => open(booking.id)}>
+                  {t('Check in')}<span className="visually-hidden"> {booking.guest}</span>
+                </button>
+              </li>
+            );
+          })}
+        </ul>
+      </Panel>
 
-        <Panel title={`${t('Leaving today')} (${n(leaving.length)})`}>
-          {leaving.length === 0 && <Empty>{t('Nobody else is leaving today.')}</Empty>}
-          <ul className="k-list" role="list">
-            {leaving.map((booking) => {
-              const { balance } = folioOf(db, booking.id);
-              return (
-                <li key={booking.id}>
-                  <button type="button" className="k-list__main" onClick={() => open(booking.id)}>
-                    <strong>{booking.guest}</strong>
-                    <span>{t('Room {room}', { room: booking.roomId })}</span>
-                    <Pill tone={balance > 0 ? 'warn' : 'good'}>{balance > 0 ? t('{amount} to pay', { amount: money(balance) }) : t('Paid')}</Pill>
-                  </button>
-                  <button type="button" className="k-btn" onClick={() => checkOut(booking)}>
-                    {balance === 0 ? t('Check out') : t('Take payment')}<span className="visually-hidden"> {booking.guest}</span>
-                  </button>
-                </li>
-              );
-            })}
-          </ul>
-        </Panel>
-      </div>
+      <Panel title={`${t('Leaving today')} (${n(leaving.length)})`}>
+        {leaving.length === 0 && <Empty>{t('Nobody else is leaving today.')}</Empty>}
+        <ul className="k-list" role="list">
+          {leaving.map((booking) => {
+            const { balance } = folioOf(db, booking.id);
+            return (
+              <li key={booking.id}>
+                <button type="button" className="k-list__main" onClick={() => open(booking.id)}>
+                  <strong>{booking.guest}</strong>
+                  <span>{t('Room {room}', { room: booking.roomId })}</span>
+                  <Pill tone={balance > 0 ? 'warn' : 'good'}>{balance > 0 ? t('{amount} to pay', { amount: money(balance) }) : t('Paid')}</Pill>
+                </button>
+                <button type="button" className="k-btn" onClick={() => checkOut(booking)}>
+                  {balance === 0 ? t('Check out') : t('Take payment')}<span className="visually-hidden"> {booking.guest}</span>
+                </button>
+              </li>
+            );
+          })}
+        </ul>
+      </Panel>
 
       <Panel title={`${t('Staying')} (${n(staying.length)})`}>
         <ul className="k-list k-list--grid" role="list">

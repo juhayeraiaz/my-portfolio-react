@@ -49,7 +49,7 @@ export default function Housekeeping() {
   return (
     <div className="k-phone">
       <PageHead title={t('Housekeeping')} lead={t('{n} rooms to clean', { n: n(todo.length) })} />
-      {todo.length === 0 ? <Empty>{t('Every room is clean. Well done.')}</Empty> : list(todo)}
+      {todo.length === 0 ? <Empty>{t('No rooms to clean.')}</Empty> : list(todo)}
       {toInspect.length > 0 && (
         <>
           <h2 className="k-sub">{t('Waiting for inspection')}</h2>

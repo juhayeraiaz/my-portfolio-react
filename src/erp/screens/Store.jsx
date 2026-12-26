@@ -39,7 +39,7 @@ export default function Store() {
         </ul>
       </Panel>
 
-      <Panel title={t('Stock')} note={t('Restaurant orders take their ingredients off this list.')}>
+      <Panel title={t('Stock')}>
         <Table
           caption={t('Stock')}
           rows={rows}
