@@ -246,6 +246,12 @@ describe('routing', () => {
 });
 
 describe('case studies', () => {
+  it('links to the thesis demo even while the projects API is asleep', async () => {
+    mockFetch({ projects: () => new Promise(() => {}) });
+    renderAt('/');
+    expect(await screen.findByRole('link', { name: 'Open the demo' })).toHaveAttribute('href', '/erp');
+  });
+
   it('links each project card to its case study', async () => {
     mockFetch();
     renderAt('/');
