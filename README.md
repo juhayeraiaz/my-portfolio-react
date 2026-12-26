@@ -26,18 +26,6 @@ Built with React 19 and Vite, with no UI framework: the design system is a small
 - **Performance.** Self-hosted variable fonts, lazy-loaded images, a vendor chunk for long-term caching, and the admin page code-split out of the main bundle.
 - **Quality checks.** ESLint, Vitest and Testing Library (unit and integration tests), plus a GitHub Actions workflow that runs lint, tests and the build on every push and pull request.
 
-## Khata: hotel ERP demo (`/erp`)
-
-A working prototype of the improved hotel ERP proposed in a BSc thesis on ERP adoption in hotels in Bangladesh. All of it lives in [`src/erp`](src/erp):
-
-- `lib/engine.js`: the hotel's rules, as pure functions that take the data and a command and return new data.
-- `lib/store.js`: saving, the offline queue, sync with conflicts, and practice mode.
-- `lib/bn.js`: the Bengali text. English strings are the keys, and a test fails if one has no translation.
-- `data/`: the invented hotel, the roles and their screens, and the survey figures from the thesis.
-- `screens/`, `components/`: the interface.
-
-There is no backend. Data stays in the visitor's browser, and the hotel server, booking channels and supplier messages are simulated. "Reset the demo" on the start page brings back the original hotel.
-
 ## Getting started
 
 Requires Node.js 20.19+ (see `.nvmrc`).

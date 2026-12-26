@@ -1,5 +1,5 @@
 /**
- * Case studies for the projects served by the portfolio API, plus Khata, which is part of this site (/erp).
+ * Case studies for the projects served by the portfolio API.
  *
  * Each entry is matched to an API project by its title: a project whose slugified
  * title starts with the case study's `slug` (e.g. "Abdullah Shoe – E-commerce Website"
@@ -12,48 +12,6 @@
 const GH = 'https://github.com/juhayeraiaz';
 
 export const caseStudies = [
-  {
-    slug: 'khata-hotel-erp',
-    title: 'Khata Hotel ERP',
-    kind: 'Thesis prototype',
-    type: 'Academic project',
-    year: '2026',
-    status: 'Working prototype',
-    role: 'Developer, and co-author of the thesis it is based on',
-    summary:
-      'A hotel ERP built from what 110 hotel employees said about theirs. It covers bookings, rooms, housekeeping, restaurant, store, accounts and staff, works offline, and runs in Bengali and English.',
-    image: '/khata-rooms.webp',
-    liveUrl: 'https://juhayeraiaz.com/erp',
-    liveLabel: 'Open the demo',
-    note: 'The hotel, its guests and its figures are invented. The prototype has not been tested with hotel staff, and there is no server: everything stays in your browser.',
-    stack: ['JavaScript', 'React', 'React Router', 'Vite', 'CSS', 'Vitest'],
-    overview:
-      'My BSc thesis surveyed staff at five hotels in Bangladesh and found that each of ten daily tasks is still done at least partly on paper, in Excel or on WhatsApp by more than half of those who knew. The thesis proposed an improved ERP as future work. Khata, named after the paper register, is that proposal as working software.',
-    challenge:
-      'Staff said the screens do not match their work, the system has no place for some information, and it stops when the internet does. Half had under two hours of training. A third worried about being monitored, so measuring work outside the ERP could not become a way to watch people.',
-    approach: [
-      'Took the eleven features in the thesis one by one and gave each a place in the demo, with the survey figure behind it.',
-      'Built every screen around one role and its tasks, so nobody has to look past menus they do not use.',
-      'Wrote the hotel rules as plain functions, separate from the screens, so the same rules run online, offline and in tests.',
-      'Counted work done outside the ERP by task, reason and date only. There is no name to show, because none is stored.',
-    ],
-    features: [
-      { title: 'One record for every department', text: 'A restaurant order goes to the kitchen, onto the room bill and out of the stock list in one step.' },
-      { title: 'Offline work', text: 'Changes wait on the device and sync later. If a room was sold meanwhile, a person decides what to do.' },
-      { title: 'Housekeeping on the phone', text: 'One room, one checklist and one large button. Clean rooms reach the front desk at once.' },
-      { title: 'Fields the hotel adds itself', text: 'New fields and checklist steps appear on the screen without waiting for the vendor.' },
-      { title: 'Practice mode', text: 'New staff can try everything on a copy of the hotel, with steps that tick themselves off.' },
-      { title: 'Bengali and English', text: 'The whole interface switches, including numbers and dates.' },
-    ],
-    technical: [
-      'Every change is a command run by a pure function, which makes offline work a queue of commands replayed on newer data.',
-      'Double bookings, unpaid check-outs and closing a day with open work are refused by the rules, not only by the screens.',
-      'The day can only be closed online, so the night audit never misses an entry.',
-      'Automated tests cover the rules, the offline clashes and the completeness of the Bengali translation.',
-    ],
-    outcome:
-      'All eleven proposed features can be tried in the browser, next to the finding that led to each. Whether they reduce work outside the ERP is a question for a pilot with real hotel staff.',
-  },
   {
     slug: 'abdullah-shoe',
     title: 'Abdullah Shoe',
